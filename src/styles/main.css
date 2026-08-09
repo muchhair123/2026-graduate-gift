@@ -1,0 +1,625 @@
+/* ============================================================
+   全局样式 - 像素侦探风 · 数智漫剧
+   v3.0 - 卡片流版本
+   ============================================================ */
+
+.ecnu-logo {
+  position: absolute;
+  top: 20px;
+  right: 12px;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  z-index: 50;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+:root {
+  --color-bg: #080818;
+  --color-panel: rgba(8, 8, 24, 0.9);
+  --color-cyan: #00f5ff;
+  --color-cyan-dim: #00b8cc;
+  --color-red: #ff4757;
+  --color-gold: #ffd700;
+  --color-purple: #a855f7;
+  --color-amber: #f59e0b;
+  --color-green: #00ff41;
+  --color-white: #e8e8f0;
+  --color-muted: rgba(232, 232, 240, 0.45);
+  --color-noir-red: #ff4040;
+  --color-noir-red-dim: #cc2020;
+  --color-noir-border: rgba(255, 60, 40, 0.4);
+  --color-warm: #f5d398;
+  --color-warm-deep: #e8b876;
+  --font-pixel: 'Courier New', 'Consolas', 'Monaco', monospace;
+  --font-body: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+}
+
+/* ============================================================
+   动画背景类
+   ============================================================ */
+
+.bg-black {
+  background: #000000;
+  position: relative;
+}
+
+.bg-shot3-frame {
+  background-color: #080818;
+  background-image: var(--bg-shot3-frame-img, url('/images/bg-shot3-frame.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot3-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shot4-end {
+  background-color: #080818;
+  background-image: var(--bg-shot4-end-img, url('/images/bg-shot4-end.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot4-end::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-gender-select {
+  background-color: #080818;
+  background-image: var(--bg-gender-select-img, url('/images/bg-gender-select.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-gender-select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-email-error {
+  background-color: #080818;
+  background-image: var(--bg-email-error-img, url('/images/1-2.jpg'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-shot07-08 {
+  background-color: #000;
+  background-image: var(--bg-shot07-08-img, url('/images/07-08.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-shot04-05 {
+  background-color: #000;
+  background-image: var(--bg-shot04-05-img, url('/images/04-05.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-shot05-06 {
+  background-color: #000;
+  background-image: var(--bg-shot05-06-img, url('/images/05-06.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-shot06-07 {
+  background-color: #000;
+  background-image: var(--bg-shot06-07-img, url('/images/06-07.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-shot7-lock-male {
+  background-color: #080818;
+  background-image: var(--bg-shot7-lock-male-img, url('/images/bg-shot8-end.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot7-lock-male::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.5);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shot7-lock-female {
+  background-color: #080818;
+  background-image: var(--bg-shot7-lock-female-img, url('/images/bg-shot8-end.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot7-lock-female::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.5);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shot8-end {
+  background-color: #080818;
+  background-image: var(--bg-shot8-end-img, url('/images/bg-shot8-end.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot8-end::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-alumni-receipt {
+  background-color: #140a04;
+  background-image: var(--bg-alumni-receipt-img, url('/images/bg-alumni-receipt.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-alumni-receipt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 68%, rgba(255, 225, 156, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(12, 6, 4, 0.08), rgba(18, 9, 4, 0.34) 44%, rgba(9, 5, 4, 0.68));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-canteen-report {
+  background-color: #080705;
+  background-image: var(--bg-canteen-report-img, url('/images/bg-canteen-report.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.bg-canteen-report::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(7, 5, 4, 0.16), rgba(8, 6, 4, 0.38) 52%, rgba(4, 4, 5, 0.66));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shot2 {
+  background-color: #080818;
+  background-image: var(--bg-shot2-img, url('/images/bg-shot4-end.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.65);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-shot2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 60, 40, 0.04) 0%, transparent 50%),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 39px, rgba(255,60,40,0.02) 39px, rgba(255,60,40,0.02) 40px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 39px, rgba(255,60,40,0.02) 39px, rgba(255,60,40,0.02) 40px);
+  animation: grid-pulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-shot3 {
+  background-color: #080818;
+  background-image: var(--bg-shot3-img, url('/images/bg-shot3-frame.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-shot3::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.6);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-shot3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 60, 40, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.03) 0%, transparent 40%);
+  animation: grid-pulse 5s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-terminal {
+  background-color: #080818;
+  background-image: var(--bg-terminal-img, url('/images/bg-shot3-frame.png'));
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+.bg-terminal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 24, 0.7);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-terminal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 60, 40, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 50%),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 39px, rgba(255,60,40,0.03) 39px, rgba(255,60,40,0.03) 40px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 39px, rgba(255,60,40,0.03) 39px, rgba(255,60,40,0.03) 40px);
+  animation: grid-pulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-warm {
+  background: linear-gradient(160deg, #1a0a00 0%, #2d1500 50%, #0a0505 100%);
+  position: relative;
+}
+.bg-warm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(245, 158, 11, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 30%, rgba(255, 100, 0, 0.08) 0%, transparent 45%);
+  animation: warm-pulse 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bg-mystery {
+  background: linear-gradient(160deg, #0d0020 0%, #1a0035 50%, #080818 100%);
+  position: relative;
+}
+.bg-mystery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(0, 245, 255, 0.05) 0%, transparent 40%);
+  animation: mystery-pulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bg-glow {
+  background: linear-gradient(160deg, #000d1a 0%, #001025 50%, #080818 100%);
+  position: relative;
+}
+.bg-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(0, 245, 255, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(0, 80, 255, 0.07) 0%, transparent 45%);
+  animation: glow-pulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.bg-sunrise {
+  background: linear-gradient(160deg, #0a0500 0%, #1a0800 40%, #080818 100%);
+  position: relative;
+}
+.bg-sunrise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(255, 200, 50, 0.18) 0%, rgba(255, 100, 0, 0.08) 35%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 150, 0, 0.2) 0%, transparent 50%);
+  animation: sunrise-pulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes grid-pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+@keyframes warm-pulse {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+@keyframes mystery-pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+@keyframes glow-pulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+@keyframes sunrise-pulse {
+  from { opacity: 0.7; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(-4px); }
+}
+
+/* ============================================================
+   基础动画
+   ============================================================ */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes terminal-glitch-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px) skewX(-2deg);
+    color: #ff4040;
+    text-shadow: 2px 0 #ff4757, -2px 0 #ff4040;
+  }
+  30% {
+    opacity: 0.7;
+    transform: translateX(3px) skewX(1deg);
+    text-shadow: -1px 0 #ff4757, 1px 0 #ff6060;
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateX(-1px) skewX(0);
+    color: #ff4040;
+    text-shadow: 1px 0 rgba(255,60,40,0.3);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateX(0);
+    color: rgba(255, 200, 200, 0.9);
+    text-shadow: 0 0 4px rgba(255,60,40,0.3);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes dialog-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialog-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes alert-flash {
+  0%   { border-color: #ff4757; box-shadow: 0 0 8px #ff4757, inset 0 0 12px rgba(255,71,87,0.06); }
+  40%  { border-color: #ff6b7a; box-shadow: 0 0 30px #ff4757, 0 0 60px rgba(255,71,87,0.35), inset 0 0 20px rgba(255,71,87,0.1); }
+  60%  { border-color: #ff1a30; box-shadow: 0 0 15px #ff1a30, 0 0 40px rgba(255,26,48,0.2); }
+  100% { border-color: #ff8e99; box-shadow: 0 0 35px #ff4757, 0 0 70px rgba(255,71,87,0.4), inset 0 0 25px rgba(255,71,87,0.12); }
+}
+
+@keyframes gold-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(255,215,0,0.5); }
+}
+
+/* ============================================================
+   系统警报
+   ============================================================ */
+.system-alert {
+  background: rgba(255, 71, 87, 0.08);
+  border: 1px solid rgba(255, 71, 87, 0.5);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-pixel);
+  animation: alert-flash 0.6s ease-in-out infinite alternate;
+}
+.alert-line {
+  color: #ff4757;
+  font-size: 0.85rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+}
+.alert-line:first-child {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+/* ============================================================
+   终端文本
+   ============================================================ */
+.terminal-block {
+  background: rgba(255, 60, 40, 0.04);
+  border: 1px solid rgba(255, 60, 40, 0.2);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.terminal-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 60, 40, 0.025) 2px,
+    rgba(255, 60, 40, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+.terminal-line {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  color: rgba(255, 200, 200, 0.9);
+  padding: 0.18rem 0;
+  opacity: 0;
+  animation: terminal-glitch-in 0.35s ease-out forwards;
+}
+.terminal-line::before {
+  content: '> ';
+  color: #ff4040;
+  opacity: 0.7;
+}
+
+/* ============================================================
+   高亮块
+   ============================================================ */
+.highlight-block {
+  border: 2px solid var(--color-gold);
+  padding: 0.85rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-pixel);
+  color: var(--color-gold);
+  font-size: 0.95rem;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 4px;
+  animation: gold-glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   文件展示
+   ============================================================ */
+.file-reveal-box {
+  font-family: var(--font-pixel);
+  border: 1px solid rgba(255, 60, 40, 0.4);
+  background: rgba(255, 60, 40, 0.04);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.file-label {
+  color: rgba(255, 60, 40, 0.5);
+  font-size: 0.68rem;
+  margin-bottom: 0.2rem;
+}
+.file-path {
+  color: #ff4040;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.file-timestamp {
+  color: #ffd700;
+  font-size: 0.78rem;
+}
+.file-status {
+  color: var(--color-red);
+  font-size: 0.72rem;
+  font-family: var(--font-pixel);
+  margin-top: 0.3rem;
+}
+
+/* ============================================================
+   闪回文字
+   ============================================================ */
+.flashback-text {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: rgba(232,232,240,0.7);
+  font-style: italic;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid rgba(168,85,247,0.5);
+  background: rgba(168,85,247,0.05);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ============================================================
+   滚动条隐藏
+   ============================================================ */
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+/* ============================================================
+   vConsole 调试按钮 — 上移 10vh（避免遮挡右下角"继续"按钮）
+   vConsole 用内联 style 设置 right/bottom，需要 !important 覆盖
+   ============================================================ */
+#__vconsole .vc-switch {
+  bottom: calc(10vh + 8px) !important;
+}

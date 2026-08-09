@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>专属毕业密码 | 华东师范大学2026</title>
+  <link rel="icon" type="image/webp" href="%BASE_URL%images/ECNU_logo.webp" />
+</head>
+<body>
+  <!-- ============================================================
+       用户数据注入点
+       后端在生成页面时会覆盖 window.USER_DATA 整个对象。
+       所有字段编号对应《20260601数据指标（根据图书馆借阅数据）》文档。
+       字段类型用 JSDoc-style 注释在每行末尾标注：
+         {string} {number} {string[]} {number[]} {Object<string, number>}
+
+       ────────────────────────────────────────────────────────────
+       【后端无需注入的字段（前端计算 / 用户交互产生）】
+         - gender                  用户在 02 视频末帧"请选择你的身份"按钮自主选择
+         - 编号0  donationAmount   = 编号1 + 编号2 + 编号16 (前端计算)
+         - 编号1  enrollDays       = 毕业典礼 (2026-06-16) - enrollDate (前端计算)
+         - 编号2  secondGroupDigits = 8 个数据方案中最大命中两位数 (前端计算)
+         - 编号16 mostFrequentDigit = 编号17及之后所有字段 1-9 频次最高 (前端计算)
+         其余字段（enrollDate、libraryVisitDays...visitDaysBySemester）后端必须注入
+       ────────────────────────────────────────────────────────────
+       ============================================================ -->
+  <script>
+    window.USER_DATA = {
+      // ===== 系统标志（非数据指标） =====
+      // isVisitorMode {boolean}：当前是否走后端兜底数据（非毕业生 / 接口返空 / userId 为空）。
+      // 为 true 时前端应在顶部展示「当前为访客体验模式，系统将自动加载虚拟演示数据」提示条。
+      // dev 环境 index.html 默认 false；后端部署脚本根据 IsVisitorMode 覆盖。
+      isVisitorMode: false,
+
+      // ===== 基础信息 =====
+      name: "游客",                // {string} 学生姓名
+      enrollDate: "2022-08-01",    // {string YYYY-MM-DD} 入学日期
+      gender: "female",            // {string "male"|"female"} 性别 —— 后端无需注入，由用户在剧情中通过 02 视频末帧的"请选择你的身份"按钮自主选择；此处为 dev fallback 默认值
+      degreeLevel: "undergrad",    // {string "undergrad"|"master"|"phd"} 本/硕/博
+
+      // ============================================================
+      // 文档表格字段（编号 0-44）
+      // ============================================================
+
+      // ─── 编号 0/1/2/16 为前端自动计算字段，后端无需注入 ───
+      // 编号0 完整密码 = 编号1 + 第二组(编号2) + 第三组(编号16)
+      //   前端实现：userData store 的 donationAmountRaw / donationAmount
+      // 编号1 入学天数 = 毕业典礼日(2026-06-16) - enrollDate
+      //   前端实现：userData store 的 enrollDays
+      // 编号2 第二组密码（两位数，自动补0）
+      //   规则：在 8 个数据方案中找出全部"符合条件"的两位数候选，取最大者；
+      //         方案8（修读总学分）作为托底，所有人都算符合。
+      //   前端实现：userData store 的 secondGroupDigits
+      // 编号16 第三组密码（一位数）
+      //   规则：从编号17及之后所有字段中，统计每位数字出现频次，取最高频次的数字。
+      //   前端实现：userData store 的 mostFrequentDigit
+
+      // ─── 后端注入字段 ───
+
+      libraryVisitDays: 144,       // {number} 编号3 总计到馆天数
+      libraryVisitDaysPct: 16,     // {number 1-100} 编号4 到馆天数全校排名前百分比（越小越靠前） — dev 设为 12 让方案1 命中（≤30）
+      bookBorrowCount: 51,         // {number} 编号5 借书总数 — dev 设 86（≥10）配合方案2
+      bookBorrowCountPct: 6,      // {number 1-100} 编号6 借书总数全校排名前百分比 — dev 设 18 让方案2 命中（≤40 且 借书数≥10）
+      libraryEarlyVisits: 27,      // {number} 编号7 早上 09:30 前到馆的天数 — dev 设 27 让方案3 命中（≥10）
+
+      // 编号8/9/10：体育场馆借用统计（基于 2022-09 ~ 2026-05 实际预约表汇总）
+      //   后端聚合后只下发 3 个字段：
+      //     sportVenueTotalBookings {number} 全部体育场馆累计借用次数（编号8）
+      //     sportTopTypes           {string[2]} 借用次数排名前两位的运动类型中文名
+      //                                         （编号9 = [0]，编号10 = [1]）
+      //
+      //   方案 4 命中条件（前端判断）：
+      //     sportVenueTotalBookings >= 10  AND  sportTopTypes.length === 2
+      //   即：必须 ≥10 次借用 AND 至少有两个不同运动类型才算"运动达人"
+      //
+      //   ───────────────────────────────────────────────────────────
+      //   sportTopTypes 中字符串的合法取值（中文，固定枚举）：
+      //     '羽毛球' | '乒乓球' | '篮球' | '网球' | '游泳' | '健身房' | '皮克球'
+      //
+      //   ───────────────────────────────────────────────────────────
+      //   后端聚合时各类型包含的原始场馆名（去括号后）参考：
+      //
+      //   '羽毛球' 包含：
+      //     - 闵羽毛球
+      //     - 中北校区大活篮球馆羽毛球
+      //     - 中北校区大活多功能厅羽毛球
+      //     - 中北大活篮球馆羽毛球场
+      //     - 大学生活动中心多功能厅羽毛球
+      //     - 大学生活动中心篮球馆羽毛球
+      //     - 羽毛球
+      //
+      //   '乒乓球' 包含：
+      //     - 闵乒乓球
+      //     - 中北大活乒乓球馆
+      //     - 中北大活乒乓球
+      //     - 乒乓球
+      //
+      //   '篮球' 包含：
+      //     - 西田径场篮球场
+      //     - 东田径场篮球场
+      //
+      //   '网球' 包含：
+      //     - 西田径场网球场
+      //     - 东田径场网球场
+      //     - 中北塑胶网球场
+      //     - 中北塑胶网球场1号场
+      //     - 中北塑胶网球场2号场
+      //     - 网球场
+      //
+      //   '游泳' 包含：
+      //     - 闵游泳馆
+      //     - 闵游泳馆补票专用
+      //     - 闵游泳馆20次月卡
+      //     - 闵游泳馆子女购票通道1
+      //     - 闵游泳馆子女购票通道2
+      //     - 游泳池
+      //     - 游泳池20次月卡
+      //     - 游泳池子女购票通道1
+      //     - 游泳池子女购票通道2
+      //     - 游泳馆
+      //     - 20次月卡
+      //
+      //   '健身房' 包含：
+      //     - 闵健身房
+      //     - 普拉提次课
+      //
+      //   '皮克球' 包含：
+      //     - 室外皮克球场
+      //
+      //   ───────────────────────────────────────────────────────────
+      //   下列原始名属于"私教/培训班"和"田径"，已剔除不计入统计：
+      //     一对一私教班 / 一对二私教班 / 蛙泳基础班 / 自由泳基础班 / 自由泳进阶班
+      //     自由泳提高班 / 蛙泳提高班 / 蛙泳基础班周末班 / 自由泳进阶周末班
+      //     基础班 / 每周三、六上课
+      //     西田径场-室外 / 东田径场-室外 / 二附中田径场
+      sportVenueTotalBookings: 24,                  // {number} 编号8 累计借用次数（≥10 满足方案4 数量门槛）
+      sportTopTypes: ['羽毛球', '游泳'],              // {string[]} 编号9/10 dev 设两类让方案4 命中（命中要求 length===2）
+
+      earlyClassCount: 8,          // {number} 编号11 上过的早八课的门数 — dev 设 8 让方案5 命中（≥6）
+      earlyBreakfastDays: 80,      // {number} 编号12 8 点前吃早饭天数 — dev >40 让方案7 命中
+      secondClassActivities: 36,   // {number} 编号13 参与二课次数
+      secondClassActivitiesPct: 22,// {number 1-100} 编号14 参与二课次数全校排名前百分比 — dev 设 22 让方案6 命中（≤50）
+      totalCredits: 158,           // {number} 编号15 修读的总学分数（托底，方案8 必命中）
+
+      dormBuilding: 7,             // {number} 编号17 宿舍楼号
+      dormRoomNumber: "707",       // {string} 编号18 房间号
+      libraryFirstVisitDay: 7,     // {number} 编号19 首次入馆在开学后第几天
+      campusEntryEarliest: "06:30",// {string HH:mm} 编号20a 最早进校时间
+      campusEntryLatest: "23:30",  // {string HH:mm} 编号20b 最晚进校时间
+      peClassWeekdays: [3, 4],     // {number[]} 编号21 上体育课的周中天数（1-7）
+      libraryFirstVisitDate: "2023-01-08", // {string YYYY-MM-DD} 编号22
+      firstBorrowDate: "2023-01-08",       // {string YYYY-MM-DD} 编号23
+      secondClassModuleCount: "4,8,5,2,18,14,1,2", // {string} 编号24 第二课堂各模块次数（与 secondClassModels 顺序对齐）
+      secondClassModels: "体美劳育，创新创业，学业发展，实践拓展，志愿公益，思想素质，生涯发展，科学人文", // {string} 二课模块名（逗号分隔，可用中英文逗号）
+      busiestWeekday: 3,           // {number 1-7} 编号25 课最多的周中天数
+      maxSemesterCourseCount: 8,   // {number} 编号26 课最多学期的修读课程数
+      maxSpendDate: "2023-01-08",  // {string YYYY-MM-DD} 编号27 消费总额最高日期
+      latestSpendTime: "2023-01-08 23:30:00", // {string YYYY-MM-DD HH:mm:ss} 编号28
+      maxSpendAmount: 350,         // {number} 编号29 最高单日消费额
+      mostFrequentSpendHour: 12,   // {number 0-23} 编号30 消费最集中小时
+      mostFrequentCanteenWeekday: 3, // {number 1-7} 编号31 食堂消费最多的周中天
+      favoriteLibraryHour: 14,     // {number 0-23} 编号32 最喜欢进图书馆的小时
+      favoriteChatecnuHour: 22,    // {number 0-23} 编号33 最喜欢用 chatecnu 的小时
+      earliestChatecnuTime: "2023-01-08 09:30:00", // {string} 编号34
+      latestChatecnuTime: "2023-01-08 02:00:00",   // {string} 编号35
+      chatecnuTokens: 7478233243, // {number} 编号36 ChatECNU 消耗 token 数 — dev 默认 16 个 7（确保 mostFrequentDigit=7）
+      mostFrequentSportMonth: 5,   // {number 1-12} 编号37 体育场馆预约最多的月份
+      mostFrequentSportMonthCount: 8, // {number} 编号38 该月预约次数
+      majorCode: "1707",           // {string} 编号39 专业代码
+      studentId: "51272803080",       // {string} 编号40 学号
+      canteenSpendCount: 2088,      // {number} 编号41 总食堂消费次数（ending 食堂彩蛋数据）
+      borrowBySemester: [3, 6, 8, 9, 6, 8, 6, 3], // {number[8]} 编号42 各学期借阅数
+      lastBorrowDate: "2025-08-08",// {string YYYY-MM-DD} 编号43 最后借阅日期
+      visitDaysBySemester: [6, 12, 18, 25, 28, 30, 22, 19], // {number[8]} 编号44 各学期入馆次数
+
+      // ============================================================
+      // 旧版字段已废弃（保留为注释作历史参考；store 不再读取）
+      //   volunteerHours / volunteerHoursPct / bookBorrowTime / bookBorrowTimePct
+      //   breakfastTime / breakfastTimePct / busRides / busRidesPct
+      //   earlyClasses / earlyClassesPct / sportVenueBookings / sportTypeA / sportTypeB
+      //   sportVenueBookingsPct / campusEntries / campusEntriesPct
+      //   libraryExitTime / libraryExitTimePct / consecutiveLibraryDays / consecutiveLibraryDaysPct
+      //   dormRoom / libraryLatestWeek / favoriteLibraryTime / longestVolunteerSession
+      //   canteenMeals / canteenName
+      // ============================================================
+    }
+  </script>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

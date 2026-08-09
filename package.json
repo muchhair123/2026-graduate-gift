@@ -1,0 +1,43 @@
+{
+  "name": "graduate2026",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "description": "华东师范大学毕业数智漫剧 - 数据侦探",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:poster": "node scripts/poster-html2canvas-check.mjs",
+    "video:compress": "bash scripts/compress-videos.sh",
+    "video:compress:replace": "bash scripts/compress-videos.sh replace",
+    "oss:list": "node scripts/sync-oss-assets.mjs list",
+    "oss:pull": "node scripts/sync-oss-assets.mjs pull",
+    "oss:push": "node scripts/sync-oss-assets.mjs push",
+    "oss:sync": "node scripts/sync-oss-assets.mjs sync",
+    "oss:cors": "node scripts/configure-oss-cors.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muchhair123/2026-graduate-gift.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@unocss/reset": "^66.6.6",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "unocss": "^66.6.6",
+    "vite": "^8.0.0",
+    "vue": "^3.5.30"
+  },
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "html-to-image": "^1.11.13",
+    "html2canvas": "^1.4.1",
+    "pinia": "^3.0.4",
+    "qrcode": "^1.5.4",
+    "swiper": "^12.1.2",
+    "vconsole": "^3.15.1"
+  }
+}
